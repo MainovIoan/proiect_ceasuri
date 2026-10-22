@@ -1,0 +1,47 @@
+{% extends "magazin_ceasuri/baza.html" %}
+{% block title %}Log{% endblock %}
+{% block content %}
+<h1>Log</h1>
+{% if accesari == "nr" %}
+<section>
+    <h2>Numar accesari</h2>
+    <p>{{nr_accesari}}</p>
+</section>
+{% endif %}
+{% if coloane %}
+<table border="1">
+    <tr>
+        {% for c in coloane %}
+        <th>{{c}}</th>
+        {% endfor %}
+    </tr>
+    {% for rand in randuri %}
+    <tr>
+        {% for valoare in rand %}
+        <td>{{valoare}}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<ul>
+    {% for a in lista %}
+    <li>{{a.id}}: {{a.url}}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+<p>Pagina cea mai putin accesata: {{cea_mai_putin_accesata}}</p>
+<p>Pagina cea mai accesata: {{cea_mai_accesata}}</p>
+{% if accesari == "detalii" %}
+<ul>
+    {% for a in lista %}
+    <li>{{a.data}}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+<section>
+    <h2>Parametri</h2>
+    <p>{{parametri|length}} parametri: {{parametri|join:", "}}</p>
+</section>
+<p>{{eroare}}</p>
+{% endblock %}

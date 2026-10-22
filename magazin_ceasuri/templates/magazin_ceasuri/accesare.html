@@ -1,0 +1,10 @@
+{% extends "magazin_ceasuri/baza.html" %}
+{% block title %}Accesare{% endblock %}
+{% block content %}
+<h1>Accesare</h1>
+{% if accesare %}
+<pre>{{accesare}}</pre>
+{% else %}
+<p>Nu exista aceasta accesare</p>
+{% endif %}
+{% endblock %}

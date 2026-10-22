@@ -1,0 +1,18 @@
+{% extends "magazin_ceasuri/baza.html" %}
+{% load static %}
+{% block content %}
+<h1>Ceasornicaria Mainov</h1>
+<img src="{% static 'imagini/ceas.jpg' %}" alt="Ceas">
+<section id="descriere">
+    <h2>Descriere</h2>
+    <p>Proiectul meu este un magazin online de ceasuri de mana. Pe site se vor vinde ceasuri pentru barbati si femei de mai multe tipuri: mecanice, smartwatch-uri, etc. Utilizatorii vor putea vedea produsele si le vor putea filtra dupa marca, tip, materialul curelei, rezistenta la apa si pret. Site-ul va mai avea o pagina despre magazin, o pagina de contact si un cos de cumparaturi.</p>
+</section>
+<section id="promotii">
+    <h2>Promotii</h2>
+    <p>10% reducere la toate ceasurile mecanice.</p>
+</section>
+<section id="program">
+    <h2>Program</h2>
+    <p>{{firma.program}}</p>
+</section>
+{% endblock %}

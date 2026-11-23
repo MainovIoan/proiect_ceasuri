@@ -17,7 +17,13 @@
                         <li><a href="{{acasa}}#program">Program</a></li>
                     </ul>
                 </li>
-                <li><a href="{% url 'despre' %}">Despre</a></li>
+                {% url "despre" as despre %}
+                <li><a href="{{despre}}">Despre</a>
+                    <ul>
+                        <li><a href="{{despre}}#poveste">Povestea noastra</a></li>
+                        <li><a href="{{despre}}#echipa">Echipa</a></li>
+                    </ul>
+                </li>
                 <li><a href="{% url 'istoric' %}">Istoric</a></li>
                 <li><a href="{% url 'produse' %}">Produse</a>
                     <ul>

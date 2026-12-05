@@ -1,0 +1,16 @@
+:root, html[data-theme] {
+    --body-bg: #f4efe6;
+    --header-bg: #1f2a38;
+    --primary: #2c3b4f;
+    --breadcrumbs-bg: #8b6b3d;
+    --selected-row: #f5deb3;
+}
+
+#nav-sidebar {
+    background-color: #e8dcc8;
+}
+
+#site-name img {
+    height: 40px;
+    vertical-align: middle;
+}

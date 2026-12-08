@@ -1,3 +1,6 @@
+import logging
+
+logger = logging.getLogger('magazin_ceasuri')
 
 
 def get_ip(request):
@@ -19,5 +22,7 @@ class MiddlewareNou:
         request.ip=get_ip(request)
         # se apeleaza indirect functia de vizualizare (din views.py)
         response = self.get_response(request)
+        if response.status_code == 500:
+            logger.critical(f"Eroare interna de server la {request.path}")
 
         return response

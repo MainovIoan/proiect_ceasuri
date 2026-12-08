@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+from django.contrib.messages import constants as message_constants
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -138,6 +139,91 @@ DATE_FIRMA = {
     "adresa": "Strada Ceasornicarilor nr. 12, Bucuresti",
     "email": "contact@ceasornicaria-mainov.ro",
     "program": "Luni - Sambata, 10:00 - 20:00",
+}
+
+N_MAX_403 = 5
+
+MESSAGE_LEVEL = message_constants.DEBUG
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '{levelname} {asctime} {module} {funcName} {lineno} {process} {message}',
+            'style': '{',
+        },
+        'simple': {
+            'format': '{levelname} {message}',
+            'style': '{',
+        },
+    },
+    'filters': {
+        'doar_debug': {
+            '()': 'django.utils.log.CallbackFilter',
+            'callback': lambda mesaj: mesaj.levelname == 'DEBUG',
+        },
+        'doar_info': {
+            '()': 'django.utils.log.CallbackFilter',
+            'callback': lambda mesaj: mesaj.levelname == 'INFO',
+        },
+        'doar_warning': {
+            '()': 'django.utils.log.CallbackFilter',
+            'callback': lambda mesaj: mesaj.levelname == 'WARNING',
+        },
+        'doar_error': {
+            '()': 'django.utils.log.CallbackFilter',
+            'callback': lambda mesaj: mesaj.levelname == 'ERROR',
+        },
+        'doar_critical': {
+            '()': 'django.utils.log.CallbackFilter',
+            'callback': lambda mesaj: mesaj.levelname == 'CRITICAL',
+        },
+    },
+    'handlers': {
+        'console': {
+            'level': 'WARNING',
+            'class': 'logging.StreamHandler',
+            'formatter': 'simple',
+        },
+        'fisier_debug': {
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'debug.log',
+            'formatter': 'verbose',
+            'filters': ['doar_debug'],
+        },
+        'fisier_info': {
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'info.log',
+            'formatter': 'verbose',
+            'filters': ['doar_info'],
+        },
+        'fisier_warning': {
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'warning.log',
+            'formatter': 'verbose',
+            'filters': ['doar_warning'],
+        },
+        'fisier_error': {
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'error.log',
+            'formatter': 'verbose',
+            'filters': ['doar_error'],
+        },
+        'fisier_critical': {
+            'class': 'logging.FileHandler',
+            'filename': BASE_DIR / 'critical.log',
+            'formatter': 'verbose',
+            'filters': ['doar_critical'],
+        },
+    },
+    'loggers': {
+        'magazin_ceasuri': {
+            'handlers': ['console', 'fisier_debug', 'fisier_info', 'fisier_warning', 'fisier_error', 'fisier_critical'],
+            'level': 'DEBUG',
+            'propagate': False,
+        },
+    },
 }
 
 

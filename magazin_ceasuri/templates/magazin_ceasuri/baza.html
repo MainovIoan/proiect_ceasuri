@@ -29,6 +29,7 @@
                     <ul>
                         <li><a href="{% url 'branduri' %}">Branduri</a></li>
                         <li><a href="{% url 'service' %}">Service</a></li>
+                        <li><a href="{% url 'adauga_ceas' %}">Adauga ceas</a></li>
                     </ul>
                 </li>
                 <li><a href="{% url 'contact' %}">Contact</a></li>
@@ -36,6 +37,13 @@
             </ul>
         </header>
         <main>
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li class="{{message.tags}}">{{message}}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
             {% block content %}{% endblock %}
         </main>
         <footer>

@@ -1,0 +1,16 @@
+{% extends "magazin_ceasuri/baza.html" %}
+{% block title %}Eroare 403{% endblock %}
+{% block content %}
+{% if user.is_authenticated %}
+<p>Salut {{user.username}}</p>
+{% else %}
+<p>Salut preastimate anonim</p>
+{% endif %}
+<h1>{% if titlu %}{{titlu}}{% else %}Eroare 403{% endif %}</h1>
+<p>Nu ai permisiunea de a accesa resursa curenta.</p>
+<p>{{mesaj_personalizat}}</p>
+<p>Ai ajuns pe o pagina 403 de {{nr_403}} ori in aceasta sesiune.</p>
+{% if nr_403 > n_max %}
+<p class="atentionare">Atentie! Ai depasit numarul maxim de {{n_max}} accesari ale paginilor interzise.</p>
+{% endif %}
+{% endblock %}

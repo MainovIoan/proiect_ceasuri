@@ -59,3 +59,40 @@ footer {
         position: static;
     }
 }
+
+.atentionare {
+    color: red;
+    font-weight: bold;
+}
+
+.messages li {
+    list-style: none;
+    margin-bottom: 5px;
+    padding: 10px;
+    border-left: 6px solid;
+}
+
+.debug {
+    background-color: lightgray;
+    border-color: gray;
+}
+
+.info {
+    background-color: lightblue;
+    border-color: blue;
+}
+
+.success {
+    background-color: lightgreen;
+    border-color: green;
+}
+
+.warning {
+    background-color: lightyellow;
+    border-color: orange;
+}
+
+.error {
+    background-color: pink;
+    border-color: red;
+}

@@ -4,7 +4,11 @@ from django.conf import settings
 from django.contrib import messages
 from datetime import datetime
 import logging
-from .forms import CeasForm
+from .forms import CeasForm, ContactForm, varsta, genereaza_cod, MINIM_ZILE, DEPARTAMENTE
+import os
+import re
+import json
+import time
 # Create your views here.
 
 logger = logging.getLogger('magazin_ceasuri')
@@ -217,3 +221,37 @@ def adauga_ceas(request):
     else:
         form = CeasForm()
     return render(request, "magazin_ceasuri/adauga_ceas.html", {"form": form})
+
+
+def contact(request):
+    adauga_accesare(request)
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            date_mesaj = form.cleaned_data
+            del date_mesaj["confirmare_email"]
+            ani, luni = varsta(date_mesaj.pop("data_nasterii"))
+            date_mesaj["varsta"] = f"{ani} ani si {luni} luni"
+            text = re.sub(" +", " ", date_mesaj["mesaj"])
+            text = re.sub(r"([.?!]\s*)([a-z])", lambda m: m.group(1) + m.group(2).upper(), text)
+            date_mesaj["mesaj"] = "".join(f"<p>{rand}</p>" for rand in text.splitlines() if rand.strip())
+            date_mesaj["urgent"] = date_mesaj["minim_zile"] == MINIM_ZILE[date_mesaj["tip_mesaj"]]
+            date_mesaj["ip"] = request.ip
+            date_mesaj["data_sosire"] = datetime.now().strftime("%d.%m.%Y %H:%M:%S")
+
+            folder = os.path.join(settings.BASE_DIR, "magazin_ceasuri", "Mesaje_nerezolvate")
+            for departament in DEPARTAMENTE[1:]:
+                try:
+                    os.listdir(os.path.join(folder, departament))
+                except FileNotFoundError:
+                    os.makedirs(os.path.join(folder, departament))
+
+            nume_fisier = f"mesaj_{int(time.time())}{'_urgent' if date_mesaj['urgent'] else ''}.json"
+            with open(os.path.join(folder, date_mesaj["departament"], nume_fisier), "w", encoding="utf-8") as fisier:
+                json.dump(date_mesaj, fisier, indent=4)
+
+            messages.success(request, "Mesajul a fost trimis. Iti multumim!")
+            return redirect("contact")
+    else:
+        form = ContactForm(initial={"cod_cerere": genereaza_cod()})
+    return render(request, "magazin_ceasuri/contact.html", {"form": form})

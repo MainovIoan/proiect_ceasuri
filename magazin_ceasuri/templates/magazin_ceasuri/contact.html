@@ -1,0 +1,11 @@
+{% extends "magazin_ceasuri/baza.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<h1>Contact</h1>
+<form method="post" action="{% url 'contact' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Trimite</button>
+    <button type="reset">Reseteaza</button>
+</form>
+{% endblock %}

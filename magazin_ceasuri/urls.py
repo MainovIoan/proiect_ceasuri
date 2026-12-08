@@ -13,6 +13,6 @@ urlpatterns = [
     path('produse', views.in_lucru, name="produse"),
     path('branduri', views.in_lucru, name="branduri"),
     path('service', views.in_lucru, name="service"),
-    path('contact', views.in_lucru, name="contact"),
+    path('contact', views.contact, name="contact"),
     path('cos_virtual', views.in_lucru, name="cos_virtual"),
 ]
